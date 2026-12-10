@@ -31,6 +31,16 @@ class ConferenciaDePesoTest {
     }
 
     @Test
+    void pesoPoucoAbaixoDeUmTercoDeEstimadoNaoDivisivelPorTresEstaFora() {
+        assertThat(ConferenciaDePeso.foraDoEsperado(new BigDecimal("10"), new BigDecimal("3.3"))).isTrue();
+    }
+
+    @Test
+    void pesoPoucoAcimaDeUmTercoDeEstimadoNaoDivisivelPorTresEstaDentro() {
+        assertThat(ConferenciaDePeso.foraDoEsperado(new BigDecimal("10"), new BigDecimal("3.4"))).isFalse();
+    }
+
+    @Test
     void naoDeveAceitarPesoZero() {
         assertThatThrownBy(() -> ConferenciaDePeso.foraDoEsperado(ESTIMADO, BigDecimal.ZERO))
                 .isInstanceOf(IllegalArgumentException.class);
