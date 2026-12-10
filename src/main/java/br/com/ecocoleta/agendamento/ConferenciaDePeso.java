@@ -10,7 +10,7 @@ public class ConferenciaDePeso {
         if (estimadoKg == null || estimadoKg.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("O peso estimado deve ser maior que zero.");
         }
-        if (pesoRealKg.compareTo(BigDecimal.ZERO) <= 0) {
+        if (pesoRealKg == null || pesoRealKg.compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("O peso real deve ser maior que zero.");
         }
         boolean acimaDoTriplo = pesoRealKg.compareTo(estimadoKg.multiply(TRES)) > 0;

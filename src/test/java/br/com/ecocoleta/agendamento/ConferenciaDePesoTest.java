@@ -53,6 +53,12 @@ class ConferenciaDePesoTest {
     }
 
     @Test
+    void naoDeveAceitarPesoNulo() {
+        assertThatThrownBy(() -> ConferenciaDePeso.foraDoEsperado(ESTIMADO, null))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
     void naoDeveAceitarEstimadoNulo() {
         assertThatThrownBy(() -> ConferenciaDePeso.foraDoEsperado(null, new BigDecimal("10")))
                 .isInstanceOf(IllegalArgumentException.class);
