@@ -2,6 +2,7 @@ package br.com.ecocoleta.agendamento;
 
 import br.com.ecocoleta.comum.EntradaDePeso;
 import java.math.BigDecimal;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
 public class ConferenciaDePesoConsole {
@@ -22,6 +23,8 @@ public class ConferenciaDePesoConsole {
             }
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
+        } catch (NoSuchElementException e) {
+            System.out.println("Informe o peso.");
         }
     }
 }
